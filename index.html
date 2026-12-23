@@ -1,1 +1,75 @@
- 
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>GameWorld</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+/* 全屏照片 */
+#home-image {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- # 首页全屏照片：以后替换成你上传的照片 -->
+<img
+    id="home-image"
+    src="images/home.jpg"
+    alt=""
+>
+
+<!-- # 背景音乐：以后替换成你上传的音频 -->
+<audio
+    id="background-music"
+    src="audio/home.mp3"
+    autoplay
+    loop
+    preload="auto">
+</audio>
+
+<script>
+const music = document.getElementById("background-music");
+
+// 登录后尝试自动播放音乐
+function startMusic() {
+    music.play().catch(() => {
+        // 如果浏览器阻止自动播放，
+        // 等待浏览器允许播放时再次尝试。
+    });
+}
+
+window.addEventListener("load", startMusic);
+
+// 页面恢复时再次尝试播放
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && music.paused) {
+        startMusic();
+    }
+});
+</script>
+
+</body>
+</html>
